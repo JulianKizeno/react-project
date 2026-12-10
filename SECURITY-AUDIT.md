@@ -1,17 +1,15 @@
-# Security review — 2026-11-14
+# Security review — 2026-12-10
 
-This is a partial remediation, not a certification that the repository is free of vulnerabilities. Changes remain in a draft pull request pending review.
+This updates the existing security PR. These changes have not been merged into the default branch. OSV advisory ranges were matched locally against lockfiles; no dependency inventory was uploaded to npm. Counts are advisory matches per package path, including development dependencies, not unique CVEs. High/moderate/low findings remain.
 
-## .
+## react-project
 
-npm findings before: {"info": 0, "low": 9, "moderate": 118, "high": 72, "critical": 22, "total": 221}. After remediation: {"info": 0, "low": 13, "moderate": 104, "high": 39, "critical": 0, "total": 156}.
-Counts refer to dependency findings in this project, including development dependencies. Projects without a committed lockfile were first resolved to create an auditable baseline. Production builds were checked on Node.js 24 with CI=true, npm ci --ignore-scripts --legacy-peer-deps and NODE_OPTIONS=--openssl-legacy-provider for legacy Webpack compatibility; these builds are not browser end-to-end tests.
+Critical matches: 5 → 0. Remaining counts: {"LOW": 15, "HIGH": 48, "MODERATE": 53}.
+Updates: cross-spawn, websocket-driver, tar.
 
-Production build/test result: `{   "project": "react-project",   "manifest_sha256": "f39283c8e9a13d1f83b6f0281db6caf39105920b82b9fac104a2b30082a10459",   "lock_sha256": "49401fe1882f417266174c0c444664634673584ed0da5a6eabe5778f7261cdd8",   "install_exit": 0,   "build_exit": 0 }`.
+- Resolved `cross-spawn` match: https://github.com/advisories/GHSA-ghv9-86vm-4v8m
+- Resolved `websocket-driver` match: https://github.com/advisories/GHSA-v36f-rjg3-3v46
 
-### Remaining advisories
+Build result: `{   "project": "react-project",   "manifest_sha256": "3bf0e69121130e2420342e063fc69e28b6e8c4d0090cc871efeb1f998eb4fd95",   "lock_sha256": "30fb58a665bbbef70292a76c4ac5de6ac70d70599e638bd229450a8887c6dadd",   "install_exit": 0,   "build_exit": 0 }`.
 
-- `json-server`: moderate; requires dependency migration. 
-- `react-scripts`: high; requires dependency migration. 
-
-Do not treat compatible lockfile updates as completion of the framework migrations above.
+Validation uses npm installs with --ignore-scripts --legacy-peer-deps --no-audit. Legacy web builds use Node.js 24 and NODE_OPTIONS=--openssl-legacy-provider. Private applications are tested without publishing inventory data. Browser E2E, signed native releases and real external email/API delivery are not certified.
